@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - eMarketplace</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-100 font-sans min-h-screen flex items-center justify-center p-4">
+
+<div class="bg-white p-8 rounded-2xl shadow-md w-full max-w-md border border-gray-100">
+    <div class="text-center mb-6">
+        <h2 class="text-3xl font-extrabold text-gray-900">Create Account</h2>
+        <p class="text-sm text-gray-400 mt-2">Join us to start buying and selling</p>
+    </div>
+
+    <div th:if="${error}" class="bg-red-50 border-l-4 border-red-500 text-red-700 p-4 rounded-r-lg mb-4 text-sm" role="alert">
+        <p th:text="${error}"></p>
+    </div>
+
+    <form th:action="@{/register}" method="post" class="space-y-4">
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Username (8-20 characters)</label>
+            <input type="text" name="username" required placeholder="Alphanumeric only" class="w-full px-4 py-2 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Email</label>
+            <input type="email" name="email" required placeholder="your@email.com" class="w-full px-4 py-2 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+            <input type="password" name="password" required placeholder="••••••••" class="w-full px-4 py-2 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+        </div>
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">Birthday</label>
+            <input type="date" name="birthday" required class="w-full px-4 py-2 border border-gray-300 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition cursor-pointer">
+        </div>
+
+        <button type="submit" class="w-full bg-indigo-600 text-white font-bold py-3 px-4 rounded-xl shadow hover:bg-indigo-700 transition duration-150 transform active:scale-95 pt-2">Register</button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-gray-500">
+        Already have an account?
+        <a href="/login" class="text-indigo-600 font-bold hover:underline">Login here</a>
+    </p>
+</div>
+</body>
+</html>
